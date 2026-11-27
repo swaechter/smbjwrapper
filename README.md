@@ -15,7 +15,7 @@ Import the dependency:
 <dependency>
     <groupId>ch.swaechter</groupId>
     <artifactId>smbjwrapper</artifactId>
-    <version>1.1.0</version>
+    <version>1.3.0</version>
 </dependency>
 ```
 
