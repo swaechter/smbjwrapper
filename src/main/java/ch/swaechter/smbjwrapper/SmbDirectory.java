@@ -153,9 +153,9 @@ public final class SmbDirectory extends SmbItem {
      */
     @Override
     public SmbDirectory renameTo(String newDirectoryName, boolean replaceIfExist) {
-        try (Directory directory = getDiskShare().openDirectory(getPath(), EnumSet.of(AccessMask.GENERIC_ALL), null, SMB2ShareAccess.ALL, SMB2CreateDisposition.FILE_OPEN, null)) {
+        try (Directory directory = getDiskShare().openDirectory(getPath(), EnumSet.of(AccessMask.DELETE), null, SMB2ShareAccess.ALL, SMB2CreateDisposition.FILE_OPEN, null)) {
             String newDirectoryPath = buildProperItemPath(getParentPath().getPath(), newDirectoryName);
-            directory.rename(newDirectoryPath, replaceIfExist);
+            directory.rename(newDirectoryPath.replace(PATH_SEPARATOR, "\\"), replaceIfExist);
             return new SmbDirectory(getSmbConnection(), newDirectoryPath);
         }
     }
