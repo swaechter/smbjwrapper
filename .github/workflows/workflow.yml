@@ -1,0 +1,16 @@
+name: smbjwrapper workflow
+on: [push]
+jobs:
+    Workflow:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Clone the repository
+              uses: actions/checkout@v7
+            - name: Setup Java
+              uses: actions/setup-java@v6
+              with:
+                  java-version: '25'
+                  distribution: 'temurin'
+                  cache: 'maven'
+            - name: Build the project
+              run: mvn --batch-mode --no-transfer-progress package -DskipTests
